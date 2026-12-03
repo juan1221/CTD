@@ -10,12 +10,50 @@
                 Discuss your mandate with CTD's senior team.
             </p>
 
-            <form class="contact-form" action="{{ url_for('send_email') }}" method="POST">
-                <input type="hidden" name="csrf_token" value="{{ session['_csrf_token'] }}">
-                <input type="text" name="fullname" placeholder="Full Name" maxlength="120" required>
-                <input type="email" name="email" placeholder="Email Address" maxlength="254" required>
-                <input type="text" name="organization" placeholder="Organization" maxlength="160">
-                <textarea rows="6" name="message" placeholder="Tell us about your project" maxlength="5000"></textarea>
+            <form
+                class="contact-form"
+                action="{{ url_for('send_email') }}"
+                method="POST"
+                aria-label="Contact form"
+            >
+                <input
+                    type="hidden"
+                    name="csrf_token"
+                    value="{{ session['_csrf_token'] }}"
+                >
+                <input
+                    type="text"
+                    name="fullname"
+                    placeholder="Full Name"
+                    aria-label="Full name"
+                    autocomplete="name"
+                    maxlength="120"
+                    required
+                >
+                <input
+                    type="email"
+                    name="email"
+                    placeholder="Email Address"
+                    aria-label="Email address"
+                    autocomplete="email"
+                    maxlength="254"
+                    required
+                >
+                <input
+                    type="text"
+                    name="organization"
+                    placeholder="Organization"
+                    aria-label="Organization"
+                    autocomplete="organization"
+                    maxlength="160"
+                >
+                <textarea
+                    rows="6"
+                    name="message"
+                    placeholder="Tell us about your project"
+                    aria-label="Project details"
+                    maxlength="5000"
+                ></textarea>
                 <button type="submit" class="btn-primary">Submit Inquiry</button>
             </form>
 

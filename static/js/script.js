@@ -51,6 +51,10 @@ if (menuBtn && navbar) {
     menuBtn.addEventListener("click", () => {
 
         navbar.classList.toggle("active");
+        menuBtn.setAttribute(
+            "aria-expanded",
+            String(navbar.classList.contains("active"))
+        );
 
         menuBtn.style.transform =
             navbar.classList.contains("active")
@@ -68,6 +72,7 @@ if (menuBtn && navbar) {
         link.addEventListener("click", () => {
 
             navbar.classList.remove("active");
+            menuBtn.setAttribute("aria-expanded", "false");
 
             menuBtn.innerHTML = "☰";
 
@@ -507,9 +512,8 @@ leaderButtons.forEach(button => {
                 card.querySelector(".see-more-btn");
 
             if (btn) {
-
                 btn.textContent = translateUiText("See more");
-
+                btn.setAttribute("aria-expanded", "false");
             }
 
         });
@@ -531,6 +535,7 @@ leaderButtons.forEach(button => {
         });
 
         this.textContent = translateUiText("Show Less");
+        this.setAttribute("aria-expanded", "true");
 
         solutionOverlay.classList.add("active");
 
@@ -575,9 +580,8 @@ solutionButtons.forEach(button => {
                 card.querySelector(".solution-more-btn");
 
             if (btn) {
-
                 btn.textContent = translateUiText("See More");
-
+                btn.setAttribute("aria-expanded", "false");
             }
 
         });
@@ -599,6 +603,7 @@ solutionButtons.forEach(button => {
         });
 
         this.textContent = translateUiText("Show Less");
+        this.setAttribute("aria-expanded", "true");
 
         solutionOverlay.classList.add("active");
 
@@ -627,6 +632,7 @@ solutionOverlay.addEventListener("click", () => {
 
         if (btn) {
             btn.textContent = translateUiText("See More");
+            btn.setAttribute("aria-expanded", "false");
         }
 
     });
@@ -641,6 +647,7 @@ solutionOverlay.addEventListener("click", () => {
 
         if (btn) {
             btn.textContent = translateUiText("See more");
+            btn.setAttribute("aria-expanded", "false");
         }
 
     });

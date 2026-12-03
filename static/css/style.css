@@ -58,9 +58,8 @@ ul {
     list-style: none;
 }
 
+/* .container centra el contenido; .section define el espacio vertical común. */
 .container {
-
-
     width: min(95%, 1790px);
     margin: auto;
 }
@@ -99,6 +98,7 @@ p {
     color: var(--gray);
 }
 
+/* Etiqueta breve que identifica el tema de una sección. */
 .eyebrow {
     color: var(--gold);
     text-transform: uppercase;
@@ -112,14 +112,19 @@ p {
    BUTTONS
 ============================== */
 
-.btn-primary {
+/* Estilos compartidos por los botones de acción principal y secundaria. */
+.btn-primary,
+.btn-secondary {
     display: inline-block;
     padding: 14px 30px;
     border-radius: 50px;
+    transition: .6s;
+}
+
+.btn-primary {
     background: var(--gold);
     color: white;
     font-weight: 600;
-    transition: .6s;
 }
 
 .btn-primary:hover {
@@ -127,12 +132,8 @@ p {
 }
 
 .btn-secondary {
-    display: inline-block;
-    padding: 14px 30px;
-    border-radius: 50px;
     border: 2px solid var(--gold);
     color: var(--gold);
-    transition: .6s;
 }
 
 .btn-secondary:hover {
@@ -144,6 +145,7 @@ p {
    HEADER
 =========================== */
 
+/* Cabecera fija; .scrolled cambia su fondo y sombra tras desplazarse. */
 .header {
     position: fixed;
     top: 0;
@@ -168,6 +170,7 @@ p {
 
 /* MENU IZQUIERDA */
 
+/* .navbar alinea los enlaces de navegación en escritorio. */
 .navbar {
     display: flex;
     align-items: center;
@@ -191,6 +194,7 @@ p {
 
 /* LOGO CENTRO */
 
+/* Nombre y descriptor de marca en la cabecera. */
 .logo-main {
     color: #ffffff;
     font-size: 1.8rem;
@@ -223,6 +227,7 @@ p {
 
 /* Oculto en escritorio */
 
+/* Botón que abre y cierra la navegación móvil. */
 .menu-toggle {
     display: none;
     background: transparent;
@@ -240,6 +245,7 @@ p {
    MOBILE MENU
 =========================== */
 
+/* Variante de icono hamburguesa construida con barras span. */
 .mobile-menu {
     display: none;
     flex-direction: column;
@@ -260,6 +266,7 @@ p {
    HERO
 =========================== */
 
+/* Portada a pantalla completa con fondo animado y contenido superpuesto. */
 .hero {
     min-height: 100vh;
     display: flex;
@@ -310,16 +317,9 @@ p {
     width: 100%;
 }
 
+/* Animaciones escalonadas para el texto y las acciones de la portada. */
 .hero .eyebrow {
     animation: hero-fade-down 1600ms cubic-bezier(0.16, 1, 0.3, 1) 100ms 1 both;
-}
-
-.hero-description {
-    animation: hero-fade-up 1000ms ease-out 1400ms 1 both;
-}
-
-.hero-buttons {
-    animation: hero-fade-up 1000ms ease-out 1650ms 1 both;
 }
 
 .hero-description {
@@ -328,6 +328,7 @@ p {
     font-size: 1.1rem;
     margin: 0 0 35px;
     text-align: left;
+    animation: hero-fade-up 1000ms ease-out 1400ms 1 both;
 }
 
 .hero-buttons {
@@ -335,6 +336,7 @@ p {
     justify-content: center;
     gap: 20px;
     flex-wrap: wrap;
+    animation: hero-fade-up 1000ms ease-out 1650ms 1 both;
 }
 
 @keyframes hero-fade-down {
@@ -388,6 +390,7 @@ p {
    POSITIONING
 =========================== */
 
+/* Presentación breve del posicionamiento de CTD. */
 .positioning {
     text-align: center;
     background: var(--cream);
@@ -403,6 +406,7 @@ p {
    PRACTICES
 =========================== */
 
+/* Rejilla y tarjetas para las prácticas principales de CTD. */
 .practice-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -432,6 +436,7 @@ p {
     text-align: left;
 }
 
+/* Rejilla de soluciones; cada .solution-card representa una oferta. */
 .solutions-grid {
     position: relative;
     display: grid;
@@ -459,6 +464,7 @@ p {
     overflow: hidden;
 }
 
+/* Imagen de fondo de la tarjeta de solución. */
 .solution-card-image {
     position: absolute;
     inset: 0;
@@ -470,6 +476,7 @@ p {
     object-position: center top;
 }
 
+/* Imagen en línea usada en las tarjetas de experiencia. */
 .experience-card-image {
     position: static;
     z-index: auto;
@@ -539,6 +546,7 @@ p {
     margin-bottom: 14px;
 }
 
+/* Estado expandido: muestra la solución como panel centrado. */
 .solution-card.active {
 
     border: 2px solid #D4AF37;
@@ -568,6 +576,7 @@ p {
     transform: translateY(-60px);
 }
 
+/* Detalles adicionales, ocultos hasta que la tarjeta está activa. */
 .solution-extra {
     display: none;
     margin-top: 30px;
@@ -618,6 +627,7 @@ p {
    LEADERSHIP
 =========================== */
 
+/* Rejilla y tarjetas para perfiles del equipo de liderazgo. */
 .leadership {
     background: #fafafa;
     text-align: left;
@@ -639,7 +649,6 @@ p {
     padding: 100px 80px 60px;
     border-radius: 20px;
     box-shadow: 0 10px 30px rgba(0, 0, 0, .08);
-    position: relative;
     z-index: 1;
     transition: all .8s ease;
 }
@@ -649,7 +658,7 @@ p {
     box-shadow: 0 15px 35px rgba(0, 0, 0, .10);
 }
 
-/*Fondo de la imagen del anillo*/
+/* .leader-image coloca el retrato circular sobre cada perfil. */
 
 .leader-image {
     position: absolute;
@@ -659,7 +668,7 @@ p {
 }
 
 
-/*Contorno de la imagen del anillo*/
+/* Recorte, proporción y borde circular del retrato. */
 
 .leader-image img {
     width: 150px;
@@ -682,6 +691,7 @@ p {
 =========================== */
 
 
+/* Biografía ampliada, visible únicamente en el perfil activo. */
 .leader-extra {
     display: none;
 
@@ -713,6 +723,7 @@ p {
    CARD EXPANDIDA
 =========================== */
 
+/* El perfil activo se abre en un panel modal centrado. */
 .leader-card.active {
 
     border: 2px solid #D4AF37;
@@ -817,11 +828,13 @@ p {
 }
 
 
+/* Atenúa las tarjetas que quedan detrás del panel activo. */
 .leader-card.behind {
     opacity: 0.10;
     pointer-events: none;
 }
 
+/* Controles para expandir o contraer los detalles de las tarjetas. */
 .solution-more-btn {
     padding: 9px 16px;
     border: 1px solid var(--gold);
@@ -862,20 +875,11 @@ p {
 }
 
 
-/*
-    .solution-more-btn:hover {
-        text-decoration: underline;
-        color: #181cef;
-    }
-        */
-.leader-card {
-    transition: all 0.8s ease;
-}
-
 /* ===========================
         OVERLAY
 =========================== */
 
+/* Fondo oscurecido que acompaña a las tarjetas expandidas. */
 .card-overlay {
     position: fixed;
     inset: 0;
@@ -895,6 +899,7 @@ p {
         WHY CTD
 =========================== */
 
+/* Rejilla de ventajas y características de CTD. */
 .why-grid {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
@@ -930,6 +935,7 @@ p {
     background: var(--cream);
 }
 
+/* Rejilla con las etapas del proceso de trabajo. */
 .process-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -959,6 +965,7 @@ p {
     EXPERIENCE
 =========================== */
 
+/* Tarjetas que resumen la experiencia y los proyectos relevantes. */
 .experience-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
@@ -981,6 +988,7 @@ p {
     background: #fafafa;
 }
 
+/* Rejilla de artículos y perspectivas de análisis. */
 .insights-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
@@ -999,6 +1007,7 @@ p {
     CONTACT
 =========================== */
 
+/* Sección de contacto y formulario de consultas. */
 .contact-section {
     background: var(--navy);
     color: white;
@@ -1025,6 +1034,7 @@ p {
     FOOTER
 =========================== */
 
+/* Pie del sitio con navegación secundaria e información de contacto. */
 footer {
     background: #041018;
     color: white;
@@ -1052,12 +1062,12 @@ footer p {
     ANIMATIONS
 =========================== */
 
+/* .show revela tarjetas; .reveal-pending prepara títulos para su entrada. */
 .practice-card,
 .solution-card,
 .leader-card,
 .process-card,
 .why-card,
-.experience-card,
 .experience-card,
 .insight-card {
     opacity: 0;
@@ -1070,7 +1080,9 @@ footer p {
     transform: translateY(0);
 }
 
-.positioning .reveal-pending {
+.positioning .reveal-pending,
+.section .eyebrow.reveal-pending,
+.section .eyebrow + h2.reveal-pending {
     transition: opacity 1s ease-out, transform 1s cubic-bezier(.22, 1, .36, 1);
 }
 
@@ -1081,11 +1093,6 @@ footer p {
 .positioning .reveal-pending:not(.show) {
     opacity: 0;
     transform: translateY(24px);
-}
-
-.section .eyebrow.reveal-pending,
-.section .eyebrow + h2.reveal-pending {
-    transition: opacity 1s ease-out, transform 1s cubic-bezier(.22, 1, .36, 1);
 }
 
 .section .eyebrow + h2.reveal-pending {
@@ -1102,6 +1109,7 @@ footer p {
     BACK TO TOP
 =========================== */
 
+/* Botón flotante para volver al inicio tras desplazarse por la página. */
 .back-to-top {
     position: fixed;
     right: 25px;
@@ -1136,6 +1144,7 @@ footer p {
 ========================================== */
 /* root */
 @media (max-width: 375px) {
+    /* Reduce espacios y tipografía en teléfonos muy estrechos. */
 
     .btn-primary,
     .btn-secondary {
@@ -1190,6 +1199,7 @@ footer p {
 ========================================== */
 
 @media (max-width: 992px) {
+    /* Reorganiza las cuadrículas y tarjetas para tabletas. */
 
     h1 {
         font-size: 3rem;
@@ -1228,6 +1238,7 @@ footer p {
 ========================================== */
 
 @media (max-width: 1397px) {
+    /* Sustituye la navegación horizontal por el menú desplegable móvil. */
 
     .header {
         position: fixed;
@@ -1303,6 +1314,10 @@ footer p {
         grid-template-columns: 1fr;
     }
 
+    .solutions-grid {
+        width: 100%;
+    }
+
     h1 {
         font-size: 2.4rem;
     }
@@ -1313,13 +1328,6 @@ footer p {
 
     .logo-subtitle {
         display: none;
-    }
-
-    /*Solution Card*/
-
-    .solutions-grid {
-        grid-template-columns: 1fr;
-        width: 100%;
     }
 
     /*Solution Card Expansion*/
@@ -1358,7 +1366,6 @@ footer p {
     /*LEADER CARDS*/
 
     .leadership-grid {
-        grid-template-columns: 1fr;
         gap: 90px;
     }
 
@@ -1437,6 +1444,7 @@ footer p {
 }
 
 @media (max-width: 767px) {
+    /* Ajusta el hero y sus botones para pantallas móviles. */
     .hero {
         min-height: 100vh;
         min-height: 100svh;
