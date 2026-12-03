@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="CTD helps investors, corporations, developers and private clients navigate complex opportunities, decisions and risks in the Dominican Republic.">
+    <meta name="theme-color" content="#071521">
+    <title>{% block title %}CTD | Caribbean Treasure &amp; Development{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<header class="header">
+
+        <div class="container nav-container">
+
+            <div class="logo-container">
+                <div class="logo-main">CTD</div>
+                <div class="logo-subtitle">CARIBBEAN TREASURE &amp;
+                    DEVELOPMENT</div>
+            </div>
+
+            <nav class="navbar">
+                <a href="{{ url_for('section_page', section_slug='home') }}" class="{% if current_section|default('') == 'home' %}active{% endif %}">Home</a>
+                <a href="{{ url_for('section_page', section_slug='whyctd') }}" class="{% if current_section|default('') == 'whyctd' %}active{% endif %}">Why CTD</a>
+                <a href="{{ url_for('section_page', section_slug='howwework') }}" class="{% if current_section|default('') == 'howwework' %}active{% endif %}">What We Do</a>
+                <a href="{{ url_for('section_page', section_slug='solutions') }}" class="{% if current_section|default('') == 'solutions' %}active{% endif %}">Solutions</a>
+                <a href="{{ url_for('section_page', section_slug='leadership') }}" class="{% if current_section|default('') == 'leadership' %}active{% endif %}">Leadership</a>
+                <a href="{{ url_for('section_page', section_slug='experience') }}" class="{% if current_section|default('') == 'experience' %}active{% endif %}">Experience</a>
+                <a href="#" class="language-toggle" aria-label="Switch to Spanish">ES</a>
+                <a href="{{ url_for('section_page', section_slug='contact') }}" class="btn-primary {% if current_section|default('') == 'contact' %}active{% endif %}">Discuss a Mandate</a>
+            </nav>
+
+            <button class="menu-toggle">
+                ☰
+            </button>
+        </div>
+
+    </header>
+
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+<footer>
+
+        <div class="container footer-content">
+
+            <div>
+
+                <h3>CTD</h3>
+
+                <p>
+                    Caribbean Treasure & Development
+                </p>
+
+            </div>
+
+            <div>
+
+                <h4>Quick Links</h4>
+
+                <ul>
+
+                    <li><a href="{{ url_for('section_page', section_slug='positioning') }}">Positioning</a></li>
+                    <li><a href="{{ url_for('section_page', section_slug='practices') }}">Practices</a></li>
+                    <li><a href="{{ url_for('section_page', section_slug='solutions') }}">Solutions</a></li>
+                    <li><a href="{{ url_for('section_page', section_slug='leadership') }}">Leadership</a></li>
+                    <li><a href="{{ url_for('section_page', section_slug='insights') }}">Insights</a></li>
+                    <li><a href="{{ url_for('section_page', section_slug='contact') }}">Contact</a></li>
+
+                </ul>
+
+            </div>
+
+            <div>
+
+                <h4>Contact</h4>
+
+                <p>info@ctdglobal.com</p>
+
+                <p>Dominican Republic</p>
+
+            </div>
+
+        </div>
+
+        <div class="copyright">
+
+            © 2026 CTD. All Rights Reserved.
+
+        </div>
+
+    </footer>
+
+    {% block scripts %}
+    <script src="{{ url_for('static', filename='js/translate.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+    {% endblock %}
+    <div class="card-overlay"></div>
+</body>
+</html>

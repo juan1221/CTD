@@ -32,6 +32,17 @@ body {
     color: #222;
     line-height: 1.6;
     overflow-x: hidden;
+    animation: page-enter 800ms ease-out both;
+}
+
+@keyframes page-enter {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
 }
 
 img {
@@ -108,7 +119,7 @@ p {
     background: var(--gold);
     color: white;
     font-weight: 600;
-    transition: .3s;
+    transition: .6s;
 }
 
 .btn-primary:hover {
@@ -121,7 +132,7 @@ p {
     border-radius: 50px;
     border: 2px solid var(--gold);
     color: var(--gold);
-    transition: .3s;
+    transition: .6s;
 }
 
 .btn-secondary:hover {
@@ -170,7 +181,7 @@ p {
     font-weight: 500;
     font-size: .95rem;
     white-space: nowrap;
-    transition: .3s;
+    transition: .6s;
 }
 
 .navbar a:not(.btn-primary):hover,
@@ -300,15 +311,15 @@ p {
 }
 
 .hero .eyebrow {
-    animation: hero-fade-down 1800ms cubic-bezier(0.16, 1, 0.3, 1) 100ms 1 both;
+    animation: hero-fade-down 1600ms cubic-bezier(0.16, 1, 0.3, 1) 100ms 1 both;
 }
 
 .hero-description {
-    animation: hero-fade-up 700ms ease-out 2500ms 1 both;
+    animation: hero-fade-up 1000ms ease-out 1400ms 1 both;
 }
 
 .hero-buttons {
-    animation: hero-fade-up 700ms ease-out 2800ms 1 both;
+    animation: hero-fade-up 1000ms ease-out 1650ms 1 both;
 }
 
 .hero-description {
@@ -329,7 +340,7 @@ p {
 @keyframes hero-fade-down {
     from {
         opacity: 0;
-        transform: translateY(-100px);
+        transform: translateY(-24px);
     }
 
     to {
@@ -341,7 +352,7 @@ p {
 @keyframes hero-fade-up {
     from {
         opacity: 0;
-        transform: translateY(20px);
+        transform: translateY(12px);
     }
 
     to {
@@ -361,6 +372,10 @@ p {
 }
 
 @media (prefers-reduced-motion: reduce) {
+    body {
+        animation: none;
+    }
+
     .hero::before,
     .hero .eyebrow,
     .hero-description,
@@ -400,7 +415,7 @@ p {
     border: 1px solid var(--border);
     padding: 40px;
     border-radius: 10px;
-    transition: .3s;
+    transition: .6s;
 }
 
 .practice-card:hover {
@@ -434,7 +449,7 @@ p {
     padding: 30px;
     border-radius: 10px;
     box-shadow: 0 10px 30px rgba(0, 0, 0, .08);
-    transition: all .4s ease;
+    transition: all .8s ease;
 }
 
 .experience-card,
@@ -626,7 +641,7 @@ p {
     box-shadow: 0 10px 30px rgba(0, 0, 0, .08);
     position: relative;
     z-index: 1;
-    transition: all .4s ease;
+    transition: all .8s ease;
 }
 
 .leader-card:hover {
@@ -817,7 +832,7 @@ p {
     font-weight: 600;
     margin-top: 15px;
     font-size: 16px;
-    transition: background-color .2s ease, color .2s ease, transform .2s ease;
+    transition: background-color .4s ease, color .4s ease, transform .4s ease;
 }
 
 .see-more-btn {
@@ -854,7 +869,7 @@ p {
     }
         */
 .leader-card {
-    transition: all 0.4s ease;
+    transition: all 0.8s ease;
 }
 
 /* ===========================
@@ -867,7 +882,7 @@ p {
     background: rgba(0, 0, 0, .65);
     opacity: 0;
     visibility: hidden;
-    transition: .3s ease;
+    transition: .6s ease;
     z-index: 1000;
 }
 
@@ -1046,8 +1061,8 @@ footer p {
 .experience-card,
 .insight-card {
     opacity: 0;
-    transform: translateY(40px);
-    transition: .7s;
+    transform: translateY(24px);
+    transition: opacity 1s ease-out, transform 1s cubic-bezier(.22, 1, .36, 1);
 }
 
 .show {
@@ -1056,7 +1071,7 @@ footer p {
 }
 
 .positioning .reveal-pending {
-    transition: opacity .7s ease, transform .7s ease;
+    transition: opacity 1s ease-out, transform 1s cubic-bezier(.22, 1, .36, 1);
 }
 
 .positioning p.reveal-pending {
@@ -1065,12 +1080,12 @@ footer p {
 
 .positioning .reveal-pending:not(.show) {
     opacity: 0;
-    transform: translateY(40px);
+    transform: translateY(24px);
 }
 
 .section .eyebrow.reveal-pending,
 .section .eyebrow + h2.reveal-pending {
-    transition: opacity .7s ease, transform .7s ease;
+    transition: opacity 1s ease-out, transform 1s cubic-bezier(.22, 1, .36, 1);
 }
 
 .section .eyebrow + h2.reveal-pending {
@@ -1080,7 +1095,7 @@ footer p {
 .section .eyebrow.reveal-pending:not(.show),
 .section .eyebrow + h2.reveal-pending:not(.show) {
     opacity: 0;
-    transform: translateY(40px);
+    transform: translateY(24px);
 }
 
 /* ===========================

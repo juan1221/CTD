@@ -143,6 +143,7 @@ function revealOnScroll() {
 
 window.addEventListener("scroll", revealOnScroll);
 window.addEventListener("load", revealOnScroll);
+revealOnScroll();
 
 /* ==========================
    SMOOTH SCROLL
@@ -292,6 +293,102 @@ window.addEventListener("load", startCounters);
 const sections =
     document.querySelectorAll("section");
 
+const sectionTitles = {
+    home: "Home",
+    positioning: "Positioning",
+    whyctd: "Why CTD",
+    howwework: "What We Do",
+    solutions: "Solutions",
+    leadership: "Leadership",
+    practices: "Practices",
+    experience: "Experience",
+    insights: "Insights",
+    contact: "Contact"
+};
+
+const scrollToSection = (sectionSlug, behavior) => {
+    const targetSection = document.getElementById(sectionSlug);
+    if (!targetSection) {
+        return;
+    }
+
+    const root = document.documentElement;
+    const previousScrollBehavior = root.style.scrollBehavior;
+    const header = document.querySelector(".header");
+    const top = window.scrollY + targetSection.getBoundingClientRect().top;
+
+    if (behavior === "auto") {
+        root.style.scrollBehavior = "auto";
+    }
+    window.scrollTo({
+        top: Math.max(0, top - (header ? header.offsetHeight : 0)),
+        behavior
+    });
+    root.style.scrollBehavior = previousScrollBehavior;
+};
+
+const routeSection = window.location.pathname.slice(1);
+if (routeSection && sectionTitles[routeSection]) {
+    scrollToSection(routeSection, "auto");
+    window.addEventListener(
+        "load",
+        () => scrollToSection(routeSection, "auto"),
+        { once: true }
+    );
+}
+
+if ("scrollRestoration" in history) {
+    history.scrollRestoration = "manual";
+}
+
+document.querySelectorAll('a[href^="/"]').forEach(link => {
+    link.addEventListener("click", event => {
+        if (
+            event.defaultPrevented
+            || event.button !== 0
+            || event.metaKey
+            || event.ctrlKey
+            || event.shiftKey
+            || event.altKey
+            || link.target === "_blank"
+            || link.hasAttribute("download")
+        ) {
+            return;
+        }
+
+        const destination = new URL(link.href, window.location.href);
+        const sectionSlug = destination.pathname.slice(1);
+        if (
+            destination.origin !== window.location.origin
+            || !sectionTitles[sectionSlug]
+            || !document.getElementById(sectionSlug)
+        ) {
+            return;
+        }
+
+        event.preventDefault();
+        if (window.location.pathname !== destination.pathname) {
+            window.history.pushState({}, "", destination.pathname);
+        }
+        document.title = `${sectionTitles[sectionSlug]} | CTD`;
+        navLinks.forEach(navLink => navLink.classList.remove("active"));
+        navLinks.forEach(navLink => {
+            if (navLink.getAttribute("href") === destination.pathname) {
+                navLink.classList.add("active");
+            }
+        });
+        scrollToSection(sectionSlug, "smooth");
+    });
+});
+
+window.addEventListener("popstate", () => {
+    const sectionSlug = window.location.pathname.slice(1) || "home";
+    if (sectionTitles[sectionSlug]) {
+        document.title = `${sectionTitles[sectionSlug]} | CTD`;
+        scrollToSection(sectionSlug, "smooth");
+    }
+});
+
 window.addEventListener("scroll", () => {
 
     let currentSection = "";
@@ -314,13 +411,9 @@ window.addEventListener("scroll", () => {
 
         link.classList.remove("active");
 
-        if (
-            link.getAttribute("href") ===
-            "#" + currentSection
-        ) {
+        if (link.getAttribute("href") === `/${currentSection}`) {
             link.classList.add("active");
         }
-
     });
 
 });

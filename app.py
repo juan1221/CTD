@@ -47,6 +47,19 @@ MAX_LENGTHS = {
 }
 EMAIL_PATTERN = re.compile(r"^[^@\s]+@[^@\s]+\.[^@\s]+$")
 
+SECTION_PAGES = {
+    "home": "Home",
+    "positioning": "Positioning",
+    "whyctd": "Why CTD",
+    "howwework": "What We Do",
+    "solutions": "Solutions",
+    "leadership": "Leadership",
+    "practices": "Practices",
+    "experience": "Experience",
+    "insights": "Insights",
+    "contact": "Contact",
+}
+
 
 @app.after_request
 def add_security_headers(response):
@@ -75,6 +88,22 @@ def add_security_headers(response):
 def home():
     session.setdefault("_csrf_token", secrets.token_urlsafe(32))
     return render_template("index.html")
+
+
+@app.route("/<section_slug>")
+def section_page(section_slug):
+    section_title = SECTION_PAGES.get(section_slug)
+    if section_title is None:
+        abort(404)
+
+    if section_slug == "contact":
+        session.setdefault("_csrf_token", secrets.token_urlsafe(32))
+
+    return render_template(
+        "index.html",
+        section_title=section_title,
+        current_section=section_slug,
+    )
 
 
 @app.route("/send-email", methods=["POST"])
